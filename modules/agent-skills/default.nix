@@ -56,6 +56,7 @@ let
     relax = [
       "close-session"
       "daily-recap"
+      "weekly-recap"
     ];
   };
 

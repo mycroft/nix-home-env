@@ -190,11 +190,11 @@
     "mycroft-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1794739863,
-        "narHash": "sha256-im+391tzp4wtjiC7j66cPt1RBymfP2qjqCYU58SQRWU=",
+        "lastModified": 1795371030,
+        "narHash": "sha256-RW23+184ngFbkFyXgsRacNA8yss5ZcdTLH9yt5STSJc=",
         "owner": "mycroft",
         "repo": "skills",
-        "rev": "4c56ca7bd2cdf269f6033646e37bda4be95036ae",
+        "rev": "76e3c4c5058436acc6a74696a13b82a92d42eb85",
         "type": "github"
       },
       "original": {
