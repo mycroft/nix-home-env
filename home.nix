@@ -135,7 +135,7 @@ in
 
         # containers tools
         dive
-        hadolint
+        # hadolint
         notation
         skopeo
 
