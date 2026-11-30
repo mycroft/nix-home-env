@@ -4,7 +4,9 @@
 
 ## What this repository manages
 
-Only `~/.config/herdr/config.toml`, from `files/herdr/config.toml` (keybinding prefix and notification sounds).
+- `~/.config/herdr/config.toml`, from `files/herdr/config.toml` (keybinding prefix and notification sounds).
+- `~/.config/herdr-app/keys.json`, from `files/herdr-app/keys.json`: the desktop app's key bindings. The app itself is installed outside Nix. This file is the complete key table, so any binding left out is unbound, and new default shortcuts from app upgrades are not added.
+- `~/.config/herdr-app/mods/new-space-here/`, from `files/herdr-app/mods/new-space-here/`: a mod bound to `ctrl-a w w` that opens a new space on the focused space's machine, in `/work` on relax and `/home/mycroft/dev` elsewhere.
 
 Everything else — sessions, the update channel, plugins, and agent integrations — is runtime state that herdr owns itself and is deliberately left unmanaged.
 

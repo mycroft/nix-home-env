@@ -401,6 +401,20 @@ in
     "herdr/config.toml" = {
       source = ./files/herdr/config.toml;
     };
+    # herdr-app itself is installed outside Nix. keys.json is the app's complete key table:
+    # bindings missing here are unbound, there is no fallback to the defaults.
+    # On Linux (herdr-app 0.1.18) ctrl+shift keys only match as "shift-ctrl-<key>", not the
+    # documented "ctrl-shift-<key>".
+    "herdr-app/keys.json" = {
+      source = ./files/herdr-app/keys.json;
+    };
+    # Linked file by file: herdr-app writes its own type files into each mod folder.
+    "herdr-app/mods/new-space-here/main.js" = {
+      source = ./files/herdr-app/mods/new-space-here/main.js;
+    };
+    "herdr-app/mods/new-space-here/mod.json" = {
+      source = ./files/herdr-app/mods/new-space-here/mod.json;
+    };
     "opencode/opencode.json" = {
       source = ./files/opencode/opencode.json;
     };
