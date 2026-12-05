@@ -78,7 +78,7 @@
     "shift-ctrl-c": "terminal.copy",
     "shift-ctrl-v": "terminal.paste",
     "shift-ctrl-f": "terminal.search",
-    "ctrl-v": "terminal.paste_image",
+    "ctrl-v": "terminal.paste",
     "ctrl-insert": "terminal.copy",
     "shift-insert": "terminal.paste"
   }
