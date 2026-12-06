@@ -19,6 +19,7 @@ in
 
     extraConfig = ''
       HostKeyAlgorithms=+ssh-rsa
+      PubkeyAcceptedAlgorithms +ssh-mldsa44-ed25519
       # PreferredAuthentications publickey
     '';
 
