@@ -128,14 +128,10 @@ source /etc/profile.d/nix-daemon.fish
 
 ### Install authorized SSH keys
 
-Home Manager writes the configured public keys to `~/.ssh/authorized_keys.nix`. Install them with the required permissions:
-
-```sh
-cp ~/.ssh/authorized_keys.nix ~/.ssh/authorized_keys
-chmod 600 ~/.ssh/authorized_keys
-```
-
-Review the generated file before replacing an existing `authorized_keys` file.
+Each switch overwrites `~/.ssh/authorized_keys` with the keys listed in `nix/ssh-keys.nix`, with
+mode 600. It is a copy, not a symlink, because sshd rejects key files that resolve into
+`/nix/store`. Keys added to that file by hand are lost on the next switch: add them to
+`nix/ssh-keys.nix` instead.
 
 ### Clean old generations
 

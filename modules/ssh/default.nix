@@ -7,12 +7,19 @@
 let
   ssh-keys = import ../../nix/ssh-keys.nix;
 
+  authorized-keys = pkgs.writeText "authorized_keys" (
+    lib.strings.concatMapStrings (key: "${key}\n") ssh-keys
+  );
+
   lan-suffix = "lan.mkz.me";
 in
 {
-  home = {
-    file."./.ssh/authorized_keys.nix".text = lib.strings.concatStringsSep "\n" ssh-keys;
-  };
+  # sshd's StrictModes rejects a key file that resolves into the group-writable
+  # /nix/store, so a home.file symlink would be ignored: copy it instead. This
+  # replaces the whole file on every switch, so keys added by hand are dropped.
+  home.activation.installAuthorizedKeys = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run install -D -m 600 $VERBOSE_ARG ${authorized-keys} "$HOME/.ssh/authorized_keys"
+  '';
 
   programs.ssh = {
     enable = true;
