@@ -176,6 +176,13 @@
               modules = swayWaybarModules;
               inherit pkgs;
             };
+            "coldsleep" = home-manager.lib.homeManagerConfiguration {
+              extraSpecialArgs = extraSpecialArgs // {
+                hostname = "coldsleep";
+              };
+              modules = swayWaybarModules;
+              inherit pkgs;
+            };
           };
         };
         formatter = nixpkgs.legacyPackages.${system}.nixfmt;

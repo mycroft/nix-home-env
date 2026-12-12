@@ -380,6 +380,7 @@ in
   # is why this only bites on some machines.
   dconf.settings = {
     "org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
       gtk-enable-primary-paste = true;
     };
   };
