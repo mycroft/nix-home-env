@@ -6,16 +6,16 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "otp";
-  version = "0.7.2";
+  version = "0.7.3";
 
   src = fetchFromGitHub {
     owner = "mycroft";
     repo = "otp";
     rev = "v${version}";
-    hash = "sha256-B/sxbq5g8hbdGAScNHHbt/O5WDu0GiKZsD+J0G2d4BY=";
+    hash = "sha256-us2AvKtOzSarUOHPBO1cqD6srHC3sXIPaM7TyPxfXjY=";
   };
 
-  cargoHash = "sha256-j9NUnPzJYvCQijCsOwZuGlGm19rUBZ3umjaJ4BwU7Ng=";
+  cargoHash = "sha256-qsyUyDkUDbNng99hUynqY87cHlLvjhGlBo4v9vrOKtM=";
 
   buildFeatures = [ "tui" ];
 
