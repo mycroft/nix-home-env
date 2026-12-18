@@ -71,6 +71,12 @@
     # Note this PR seems to fix the issue: https://github.com/nix-community/home-manager/pull/5199
     shellInitLast = ''
       set fish_complete_path ${config.home.path}/share/fish/vendor_completions.d $fish_complete_path
+
+      # Machine-local, unversioned overrides (e.g. work VAULT_ADDR). Sourced last so it
+      # wins over shellInit; conf.d/ would not, as fish loads it before config.fish.
+      if test -f $__fish_config_dir/local.fish
+        source $__fish_config_dir/local.fish
+      end
     '';
 
     functions = {
