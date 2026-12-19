@@ -32,7 +32,6 @@ in
       };
       core = {
         editor = "nvim";
-        excludesfiles = "~/.gitignore";
         pager = "delta";
       };
       delta = {
