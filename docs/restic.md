@@ -4,13 +4,13 @@ Backups of `relax` go to a [Garage](https://garagehq.deuxfleurs.fr/) S3 bucket o
 
 ## Layout
 
-- Endpoint: Garage S3 API on `moonstone`, port `3900`, region `garage`, reached over Tailscale.
+- Endpoint: Garage S3 API served on `moonstone` behind the LAN reverse proxy `s3.lan.mkz.me` (HTTPS), region `garage`.
 - Bucket: `backup-relax`, one restic repository per prefix (`backup-relax/<prefix>`).
 - Each prefix is an independent repository: its own password, retention, and lock. Data is not deduplicated across prefixes.
 
 | Backup | Source | Repository | Password file | Schedule |
 |--------|--------|------------|---------------|----------|
-| `claude-at-work` | `~/.claude-at-work` | `s3:http://moonstone:3900/backup-relax/claude` | `/etc/restic-claude-backup` | hourly |
+| `claude-at-work` | `~/.claude` | `s3:https://s3.lan.mkz.me/backup-relax/claude` | `/etc/restic-claude-backup` | hourly |
 
 Each `backups.<name>` entry produces a `restic-backups-<name>` user service and timer, plus a `restic-<name>` wrapper that runs restic with the repository, password, and S3 credentials already set.
 
@@ -45,7 +45,7 @@ garage bucket allow --read --write backup-relax --key <key-name>
 
    ```nix
    backups.<name> = {
-     repository = "s3:http://moonstone:3900/backup-relax/<prefix>";
+     repository = "s3:https://s3.lan.mkz.me/backup-relax/<prefix>";
      passwordFile = "/etc/restic-<name>-backup";
      environmentFile = "${config.xdg.configHome}/restic/claude-at-work.env";
      initialize = true;
@@ -97,7 +97,7 @@ restic-<name> restore latest --target /tmp/restore
 restic-<name> restore latest --target /tmp/restore --include <absolute-path>
 ```
 
-Restored files keep their absolute path under the target, for example `/tmp/restore/home/<user>/.claude-at-work`. Restore to a scratch directory and copy back what is needed rather than restoring over a live directory.
+Restored files keep their absolute path under the target, for example `/tmp/restore/home/<user>/.claude`. Restore to a scratch directory and copy back what is needed rather than restoring over a live directory.
 
 ## Change or remove a backup
 
@@ -109,6 +109,6 @@ Removing an entry stops its timer and service but leaves the repository in the b
 
 - `restic-<name>: command not found` right after a switch: open a new shell, or call `~/.nix-profile/bin/restic-<name>`.
 - `AccessDenied` / 403: the Garage key is not allowed on `backup-relax` (see Secrets).
-- Connection refused or DNS failure: Tailscale is down or `moonstone` is offline; the next run retries.
+- Connection refused or DNS failure: the reverse proxy on `moonstone` is down, or `moonstone` itself is offline; the next run retries.
 - `repository is already locked`: a run was interrupted. Check that no backup is running, then `restic-<name> unlock`.
-- Garage is served over plain HTTP. That is acceptable only because traffic stays inside Tailscale and restic encrypts data client-side.
+- Garage serves plain HTTP on the LAN. That is acceptable because traffic stays inside the LAN and restic encrypts data client-side.
