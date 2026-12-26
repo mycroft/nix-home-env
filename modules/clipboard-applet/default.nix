@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, pkgsTools, ... }:
 let
   # The applet exits if no StatusNotifierWatcher is registered yet, which is
   # the case at sway startup as waybar (the tray host) is launched concurrently.
@@ -14,7 +14,7 @@ in
 {
   nixpkgs.overlays = [
     (self: super: {
-      clipboard-applet = super.callPackage ../../nix/clipboard-applet.nix { };
+      clipboard-applet = pkgsTools.callPackage ../../nix/clipboard-applet.nix { };
     })
   ];
 

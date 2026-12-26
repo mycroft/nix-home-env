@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, pkgsTools, ... }:
 {
   nixpkgs.overlays = [
     (self: super: {
-      lock-indicator = super.callPackage ../../nix/lock-indicator.nix { };
+      lock-indicator = pkgsTools.callPackage ../../nix/lock-indicator.nix { };
     })
   ];
 

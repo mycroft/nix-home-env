@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, pkgsTools, ... }:
 {
   nixpkgs.overlays = [
     (self: super: {
-      otp = super.callPackage ../../nix/otp.nix { };
+      otp = pkgsTools.callPackage ../../nix/otp.nix { };
     })
   ];
 

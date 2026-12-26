@@ -5,6 +5,10 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # https://lazamar.co.uk/nix-versions/?channel=nixpkgs-unstable&package=helmfile
     nixpkgs-helmfile.url = "github:nixos/nixpkgs/3e2cf88148e732abc1d259286123e06a9d8c964a";
+    # Toolchain of the packages built from source (otp, herdr, clipboard-applet,
+    # lock-indicator, power-module). Pinned by revision so that `nix flake update`
+    # does not rebuild them all; see "Packages built from source" in AGENTS.md.
+    nixpkgs-tools.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
     systems.url = "github:nix-systems/x86_64-linux";
     flake-utils = {
       url = "github:numtide/flake-utils";
@@ -31,7 +35,7 @@
     };
     herdr = {
       url = "github:herdrdev/herdr";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-tools";
     };
     maki = {
       url = "github:tontinton/maki";
@@ -61,6 +65,7 @@
       self,
       nixpkgs,
       nixpkgs-helmfile,
+      nixpkgs-tools,
       flake-utils,
       home-manager,
       nur,
@@ -90,6 +95,7 @@
         };
 
         pkgs-helmfile = import nixpkgs-helmfile { inherit system; };
+        pkgsTools = import nixpkgs-tools { inherit system; };
 
         modules = [
           ./home.nix
@@ -107,6 +113,7 @@
           homeDirectory = "/home/${username}";
           commonVars = { };
           helmfile = pkgs-helmfile.helmfile;
+          inherit pkgsTools;
           herdrPackage = herdr.packages.${system}.default;
           makiPackage = maki.packages.${system}.default;
           skillSources = {

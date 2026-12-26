@@ -54,7 +54,7 @@ One `homeConfigurations.<host>` per machine, under `legacyPackages` rather than 
 
 `swayWaybarModules` = base + `clipboard-applet`, `lock-indicator`, `power-module`, `sway-waybar`.
 
-Everything a module needs from the flake comes through `extraSpecialArgs`: `username`, `homeDirectory`, `hostname`, `commonVars` (extra session variables), `helmfile` (from the pinned `nixpkgs-helmfile` input), `herdrPackage`, `makiPackage`, and `skillSources` (the skill repositories, for `modules/agent-skills`). Modules read them as `specialArgs.<name>`.
+Everything a module needs from the flake comes through `extraSpecialArgs`: `username`, `homeDirectory`, `hostname`, `commonVars` (extra session variables), `helmfile` (from the pinned `nixpkgs-helmfile` input), `pkgsTools` (from the pinned `nixpkgs-tools` input, see below), `herdrPackage`, `makiPackage`, and `skillSources` (the skill repositories, for `modules/agent-skills`). Modules read them as `specialArgs.<name>`.
 
 ### Module wiring
 
@@ -71,6 +71,21 @@ Everything a module needs from the flake comes through `extraSpecialArgs`: `user
 ### Packages built from source
 
 The derivations in `nix/` fetch `github:mycroft/…` (or a fork) by tag or commit. A bump means changing `version`/`rev` and then both `hash` and `cargoHash`/`vendorHash`. Set the hash to `lib.fakeHash`, build, and copy the hash from the error. `otp` is the user's own project in `~/dev/otp`, bumped with commits titled `chore(otp): update to vX.Y.Z`.
+
+`otp`, `clipboard-applet`, `lock-indicator`, `power-module` and the `herdr` input are built with `nixpkgs-tools`, a nixpkgs input pinned by revision in `flake.nix`, so that `nix flake update` does not change their toolchain and rebuild them on every host. `asoai` and `krewfile` still follow `nixpkgs`.
+
+**When updating any of these five packages, bump the toolchain in the same change**:
+
+1. Copy the revision `nixpkgs` is locked to into the `nixpkgs-tools` URL in `flake.nix`:
+
+   ```sh
+   jq -r '.nodes[.nodes.root.inputs.nixpkgs].locked.rev' flake.lock
+   ```
+
+2. Run `nix flake lock` (it only updates the inputs whose URL changed).
+3. Build the updated package and evaluate every host (see "Verifying a change").
+
+Bumping the pin rebuilds all five packages, so don't bump it on its own as part of a routine `nix flake update`. That also means `nix flake update` can still rebuild `herdr` when its input moves to a new commit: treat that as a `herdr` update and bump the pin too.
 
 ### Shared SSH keys
 

@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, pkgsTools, ... }:
 {
   nixpkgs.overlays = [
     (self: super: {
-      power-module = super.callPackage ../../nix/power-module.nix { };
+      power-module = pkgsTools.callPackage ../../nix/power-module.nix { };
     })
   ];
 
