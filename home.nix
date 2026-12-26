@@ -342,6 +342,14 @@ in
     worktrunk = {
       enable = true;
       enableFishIntegration = true;
+      # Only for the status line: the hooks and skills already come from the
+      # worktrunk plugin linked by modules/agent-skills.
+      claudeCodeIntegration = {
+        enable = true;
+        worktreeHooks = false;
+        activityTrackingHooks = false;
+        switchCreateSkill = false;
+      };
     };
   };
 
