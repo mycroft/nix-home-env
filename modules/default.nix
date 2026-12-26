@@ -1,7 +1,8 @@
 [
   ./agent-skills
   ./alacritty
-  ./asoai
+  # disabled as I'm not using it
+  # ./asoai
   ./claude-code
   ./fish
   ./git

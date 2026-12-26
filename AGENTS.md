@@ -66,13 +66,13 @@ Everything a module needs from the flake comes through `extraSpecialArgs`: `user
 - `nix/`: package derivations (`asoai`, `clipboard-applet`, `krewfile`, `lock-indicator`, `mmtc`, `otp`, `power-module`, `tlrc`), hand-written Home Manager modules for some of them (`*-hm.nix`, providing `programs.<name>.enable`), and `ssh-keys.nix`.
 - `files/`: verbatim dotfiles referenced by `source = ./files/...`. Editing one is the usual way to change behaviour; it still takes a switch to apply.
 
-`mmtc` and `tlrc` are disabled in `modules/default.nix` (forks whose upstream PRs never merged). `alacritty` is imported but has `enable = false`.
+`mmtc` and `tlrc` (forks whose upstream PRs never merged) and `asoai` are disabled in `modules/default.nix`. `alacritty` is imported but has `enable = false`.
 
 ### Packages built from source
 
 The derivations in `nix/` fetch `github:mycroft/…` (or a fork) by tag or commit. A bump means changing `version`/`rev` and then both `hash` and `cargoHash`/`vendorHash`. Set the hash to `lib.fakeHash`, build, and copy the hash from the error. `otp` is the user's own project in `~/dev/otp`, bumped with commits titled `chore(otp): update to vX.Y.Z`.
 
-`otp`, `clipboard-applet`, `lock-indicator`, `power-module` and the `herdr` input are built with `nixpkgs-tools`, a nixpkgs input pinned by revision in `flake.nix`, so that `nix flake update` does not change their toolchain and rebuild them on every host. `asoai` and `krewfile` still follow `nixpkgs`.
+`otp`, `clipboard-applet`, `lock-indicator`, `power-module` and the `herdr` input are built with `nixpkgs-tools`, a nixpkgs input pinned by revision in `flake.nix`, so that `nix flake update` does not change their toolchain and rebuild them on every host. `krewfile` still follows `nixpkgs`, as does `asoai` (disabled).
 
 **When updating any of these five packages, bump the toolchain in the same change**:
 
