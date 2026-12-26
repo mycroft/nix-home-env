@@ -10,7 +10,7 @@
         "maxTokensField": "max_tokens"
       },
       "models": [
-        { "id": "Qwen", "contextWindow": 196608, "maxTokens": 16384 }
+        { "id": "Qwen", "contextWindow": 262144, "maxTokens": 16384 }
       ]
     }
   }
