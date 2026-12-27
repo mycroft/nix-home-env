@@ -104,7 +104,7 @@ Adding a host override is just dropping a file into the right `hosts/` directory
 ### Agent skills and agent configuration
 
 - `modules/agent-skills` links skills into `~/.agents/skills` (read by Codex, opencode, pi and maki) and `~/.claude/skills` (read by Claude Code), from the flake inputs `mycroft-skills`, `gh-stack`, `superpowers` and `mattpocock-skills`, or from packages (`hunk`, `herdr`, worktrunk). Some skills are per host (`hostSkills`). The build fails if a listed skill has no `SKILL.md`. When adding or removing a skill, update the table in `modules/agent-skills/README.md` too. To try an unpushed skill: `--override-input mycroft-skills ~/dev/skills`.
-- Other agents' configuration is plain dotfiles linked from `home.nix`: `files/opencode/opencode.json`, `files/pi/models.json` and `files/maki/` (maki itself is no longer installed). herdr's agent integrations are left unmanaged on purpose: see `docs/herdr.md`.
+- Other agents' configuration is plain dotfiles linked from `home.nix`: `files/opencode/opencode.json`, `files/pi/` (`models.json`, `keybindings.json`) and `files/maki/` (maki itself is no longer installed). herdr's agent integrations are left unmanaged on purpose: see `docs/herdr.md`.
 - `modules/claude-code` manages `~/.claude/settings.json` with `mutableSettings = true` and `package = null` (Claude Code is the self-updating native install). The keys declared there are merged into the file on each switch. Removing a key from the module does **not** remove it from the file.
 
 ## Conventions

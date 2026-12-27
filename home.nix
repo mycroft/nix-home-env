@@ -464,6 +464,12 @@ in
     source = ./files/pi/models.json;
   };
 
+  # Some terminals send shift+enter as ESC + Enter, which pi reads as alt+enter
+  # and submits. Make alt+enter a newline too, and queue follow-ups with ctrl+q.
+  home.file.".pi/agent/keybindings.json" = {
+    source = ./files/pi/keybindings.json;
+  };
+
   home.file.".granted/config.template" = {
     source = ./files/granted/config;
     onChange = ''
