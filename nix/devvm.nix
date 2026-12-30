@@ -7,19 +7,23 @@
 }:
 buildGoModule rec {
   pname = "devvm";
-  version = "0.4.0";
+  version = "0.5.0";
 
   src = fetchFromGitea {
     domain = "git.mkz.me";
     owner = "mycroft";
     repo = "devvm";
     rev = "v${version}";
-    hash = "sha256-wKvfZi5WyPw929HdiUjT8Wttoz73YM3OW00dK+lMRS8=";
+    hash = "sha256-R18O9RBQ5FCnNkXoAaMCOT+H7l/H++Yp3bVZ0jF9np8=";
   };
 
   vendorHash = "sha256-JNapHhyifjGBBOSBIxTopMDK+vyYdLCGucEmAgvtIQM=";
 
-  ldflags = [ "-s" ];
+  # Go would read it from Git, which the sources do not have.
+  ldflags = [
+    "-s"
+    "-X git.mkz.me/mycroft/devvm/internal/version.release=v${version}"
+  ];
 
   nativeBuildInputs = [ installShellFiles ];
   nativeCheckInputs = [ gitMinimal ];
@@ -29,6 +33,11 @@ buildGoModule rec {
       --bash <($out/bin/devvm completion bash) \
       --fish <($out/bin/devvm completion fish) \
       --zsh <($out/bin/devvm completion zsh)
+  '';
+
+  doInstallCheck = true;
+  installCheckPhase = ''
+    [[ $($out/bin/devvm version) == v${version} ]]
   '';
 
   # QEMU, pasta, nft and OpenSSH come from the system, like KVM: see the README of devvm.
