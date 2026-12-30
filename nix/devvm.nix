@@ -7,14 +7,14 @@
 }:
 buildGoModule rec {
   pname = "devvm";
-  version = "0.3.0";
+  version = "0.4.0";
 
   src = fetchFromGitea {
     domain = "git.mkz.me";
     owner = "mycroft";
     repo = "devvm";
     rev = "v${version}";
-    hash = "sha256-PQVoTtOGAT2QUqluLVUGQ18wRt4IoYyhVXWJmVGUZCo=";
+    hash = "sha256-wKvfZi5WyPw929HdiUjT8Wttoz73YM3OW00dK+lMRS8=";
   };
 
   vendorHash = "sha256-JNapHhyifjGBBOSBIxTopMDK+vyYdLCGucEmAgvtIQM=";
