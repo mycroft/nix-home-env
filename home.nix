@@ -9,20 +9,7 @@ let
   username = specialArgs.username;
   homeDirectory = specialArgs.homeDirectory;
   helmfile = specialArgs.helmfile;
-  herdrPackage = specialArgs.herdrPackage;
   makiPackage = specialArgs.makiPackage;
-  locale = "en_US.UTF-8";
-  editor = "nvim";
-
-  rustToolChain = pkgs.rust-bin.stable.latest.minimal.override {
-    extensions = [
-      "clippy"
-      "rust-analyzer"
-      "rust-docs"
-      "rust-src"
-      "rustfmt"
-    ];
-  };
 
   commonVars = {
     GTK_IM_MODULE = "simple";
@@ -53,32 +40,21 @@ in
     };
   };
 
-  imports = lib.concatMap import [ ./modules ];
+  imports = [ ./base.nix ] ++ lib.concatMap import [ ./modules ];
 
   home = {
     stateVersion = "23.11";
-    inherit username homeDirectory;
 
     sessionVariables = {
-      EDITOR = editor;
-      VISUAL = editor;
-      EZA_COLORS = "da=36";
       FFSEND_HOST = "https://send.services.mkz.me/";
       KREW_ROOT = "${homeDirectory}/.krew";
-      LANG = locale;
-      LC_CTYPE = locale;
-      LC_ALL = locale;
       DRONE_SERVER = "https://ci.mkz.me";
-      PAGER = "less";
 
       # Could be removed by services.ssh-agent.enable?
       SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/ssh-agent.socket";
 
       # shut up, cdk8s
       JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION = "yes";
-
-      # shut up, claude code
-      CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY = "1";
     }
     // commonVars;
 
@@ -86,53 +62,18 @@ in
       (with pkgs; [
         # nix related stuff
         nix-eval-jobs
-        nixd
-        nil
-        nixfmt
-
-        # modern unix tools
-        bat
-        bottom
-        eza
-        fd
-        ripgrep
-        dust
-        duf
-        procs
-        doggo # dig alternative; https://github.com/mr-karan/doggo
-        htop
-        httpie
-        curlie
-        btop
-        delta
 
         # code: git, gitea, etc.
-        tea
-        tig
-        git-filter-repo
-        lazygit
         gitea-cli
-        hunk # terminal diff viewer for agent changesets; https://github.com/modem-dev/hunk
-        mise
-        prek
         devbox
 
         # code: golang
-        gopls
-        golangci-lint
         protoc-gen-go
         protoc-gen-go-grpc
 
         # code: zig
         zig
         zls
-
-        # code: other languages
-        pyright
-
-        # code: misc
-        cloc
-        pre-commit
 
         # containers tools
         dive
@@ -184,26 +125,17 @@ in
 
         # all other stuff
         unrar
-        yq-go
-        jq
         # ffsend
-        just
         nushell
-        glow
-        zstd
         bazelisk
         drone-cli
-        yamlfmt
         # glances # Cross-platform curses-based monitoring tool
-        tealdeer
         # silicon # Create beautiful image of your source code
         dyff
         zola
       ])
       ++ [
-        rustToolChain
         helmfile
-        herdrPackage
       ];
   };
 
@@ -225,8 +157,6 @@ in
     };
 
     fzf = {
-      enable = true;
-      enableFishIntegration = true;
       # ctrl+r belongs to atuin; keep fzf for the file widget and completion.
       historyWidget.command = "";
     };
@@ -266,22 +196,6 @@ in
       bind "?" _atuin_ai_question_mark_with_token
     '';
 
-    go = {
-      enable = true;
-      env = {
-        GOPRIVATE = [
-          "git.mkz.me"
-        ];
-        GOPATH = "${config.home.homeDirectory}/.local/go";
-        GOBIN = "${config.home.homeDirectory}/.local/go/bin";
-      };
-    };
-
-    zoxide = {
-      enable = true;
-      enableFishIntegration = true;
-    };
-
     direnv = {
       enable = true;
       stdlib = ''
@@ -315,40 +229,11 @@ in
       package = pkgs.granted;
     };
 
-    lsd = {
-      enable = true;
-      enableFishIntegration = true;
-      settings = {
-        icons = {
-          when = "never";
-        };
-        sorting = {
-          dir-grouping = "first";
-        };
-        date = "+%y/%m/%d %H:%M";
-        literal = true;
-        size = "bytes";
-      };
-    };
-
     password-store = {
       enable = true;
       settings = {
         PASSWORD_STORE_DIR = "${config.home.homeDirectory}/.sync/private/store";
         PASSWORD_STORE_GENERATED_LENGTH = "32";
-      };
-    };
-
-    worktrunk = {
-      enable = true;
-      enableFishIntegration = true;
-      # Only for the status line: the hooks and skills already come from the
-      # worktrunk plugin linked by modules/agent-skills.
-      claudeCodeIntegration = {
-        enable = true;
-        worktreeHooks = false;
-        activityTrackingHooks = false;
-        switchCreateSkill = false;
       };
     };
   };
@@ -408,9 +293,6 @@ in
       source = ./files/hypr;
       recursive = true;
     };
-    "herdr/config.toml" = {
-      source = ./files/herdr/config.toml;
-    };
     # herdr-app itself is installed outside Nix. keys.json is the app's complete key table:
     # bindings missing here are unbound, there is no fallback to the defaults.
     # On Linux (herdr-app 0.1.18) ctrl+shift keys only match as "shift-ctrl-<key>", not the
@@ -462,12 +344,6 @@ in
 
   home.file.".pi/agent/models.json" = {
     source = ./files/pi/models.json;
-  };
-
-  # Some terminals send shift+enter as ESC + Enter, which pi reads as alt+enter
-  # and submits. Make alt+enter a newline too, and queue follow-ups with ctrl+q.
-  home.file.".pi/agent/keybindings.json" = {
-    source = ./files/pi/keybindings.json;
   };
 
   home.file.".granted/config.template" = {

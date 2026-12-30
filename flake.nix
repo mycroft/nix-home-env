@@ -126,6 +126,14 @@
               ;
           };
         };
+
+        devvm = {
+          inherit pkgs;
+          modules = [ ./devvm.nix ];
+          extraSpecialArgs = extraSpecialArgs // {
+            hostname = "devvm";
+          };
+        };
       in
       {
         # home-manager is looking into either packages.<system>, legacyPackages.<system> or
@@ -190,7 +198,14 @@
               modules = swayWaybarModules;
               inherit pkgs;
             };
+            # Not a machine: only here so that the profile is evaluated like the others.
+            "devvm" = home-manager.lib.homeManagerConfiguration {
+              inherit (devvm) extraSpecialArgs modules pkgs;
+            };
           };
+
+          # What the devvm flake needs to put this profile in its NixOS image.
+          inherit devvm;
         };
         formatter = nixpkgs.legacyPackages.${system}.nixfmt;
 

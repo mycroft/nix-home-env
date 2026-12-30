@@ -28,7 +28,7 @@ mise run generations  # home-manager generations
 There are no tests, and **`nix flake check` does not evaluate any host**: its only check is the nixfmt hook, and it does not descend into `legacyPackages`. A broken module still passes it. Evaluate the hosts explicitly:
 
 ```fish
-for h in mycroft moonstone glitter quantum relax nee coldsleep
+for h in mycroft moonstone glitter quantum relax nee coldsleep devvm
   nix eval --raw ".#legacyPackages.x86_64-linux.homeConfigurations.$h.activationPackage.drvPath"; or echo "FAILED: $h"
 end
 ```
@@ -51,6 +51,7 @@ One `homeConfigurations.<host>` per machine, under `legacyPackages` rather than 
 | `glitter`, `quantum`, `coldsleep` | `swayWaybarModules` | |
 | `nee` | `swayWaybarModules` | sets `commonVars.ELECTRON_OZONE_PLATFORM_HINT` |
 | `relax` | `swayWaybarModules` + `./modules/restic` | hourly restic backup of `~/.claude` (see `docs/restic.md`) |
+| `devvm` | `devvm.nix` | not a machine: profile of the disposable VMs built by [devvm](https://git.mkz.me/mycroft/devvm) |
 
 `swayWaybarModules` = base + `clipboard-applet`, `lock-indicator`, `power-module`, `sway-waybar`.
 
@@ -58,7 +59,9 @@ Everything a module needs from the flake comes through `extraSpecialArgs`: `user
 
 ### Module wiring
 
-`home.nix` is the base configuration: packages, session variables, most `programs.*`, and the `xdg.configFile` / `home.file` entries for simple dotfiles. It imports the base modules through `imports = lib.concatMap import [ ./modules ]`. `modules/default.nix` is a plain Nix **list** of paths: commenting a line out disables a module for every host. Modules that only some hosts get (the sway ones, `restic`) are not in that list; `flake.nix` adds them per host.
+`base.nix` holds what every host and the `devvm` VMs share: common packages and `programs.*`. It must not need a secret, a desktop or the homelab, nor set `nixpkgs.*` (devvm uses `useGlobalPkgs`). `devvm.nix` adds what only the VMs need; the devvm flake reads it through the `devvm` output of `flake.nix`.
+
+`home.nix` is the configuration of the real hosts, on top of `base.nix`: packages, session variables, most `programs.*`, and the `xdg.configFile` / `home.file` entries for simple dotfiles. It imports the base modules through `imports = lib.concatMap import [ ./modules ]`. `modules/default.nix` is a plain Nix **list** of paths: commenting a line out disables a module for every host. Modules that only some hosts get (the sway ones, `restic`) are not in that list; `flake.nix` adds them per host.
 
 ### Three kinds of directory
 
