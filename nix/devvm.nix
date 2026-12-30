@@ -7,17 +7,17 @@
 }:
 buildGoModule rec {
   pname = "devvm";
-  version = "0.5.0";
+  version = "0.6.0";
 
   src = fetchFromGitea {
     domain = "git.mkz.me";
     owner = "mycroft";
     repo = "devvm";
     rev = "v${version}";
-    hash = "sha256-R18O9RBQ5FCnNkXoAaMCOT+H7l/H++Yp3bVZ0jF9np8=";
+    hash = "sha256-9Rc2B2WQVbYINWyArfzqUKZNCxbsifbXzI4M52Qz8Eo=";
   };
 
-  vendorHash = "sha256-JNapHhyifjGBBOSBIxTopMDK+vyYdLCGucEmAgvtIQM=";
+  vendorHash = "sha256-iZIH9iKXXGHQ31/SMMDEjhZVmmt+dWq9Vb3mqbRsh28=";
 
   # Go would read it from Git, which the sources do not have.
   ldflags = [
