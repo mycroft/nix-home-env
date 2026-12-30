@@ -8,7 +8,7 @@
     # Toolchain of the packages built from source (otp, devvm, herdr, clipboard-applet,
     # lock-indicator, power-module). Pinned by revision so that `nix flake update`
     # does not rebuild them all; see "Packages built from source" in AGENTS.md.
-    nixpkgs-tools.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
+    nixpkgs-tools.url = "github:nixos/nixpkgs/08188e72276848880a783b2a36619fe3766f3173";
     systems.url = "github:nix-systems/x86_64-linux";
     flake-utils = {
       url = "github:numtide/flake-utils";
