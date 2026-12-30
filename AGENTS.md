@@ -92,7 +92,7 @@ Bumping the pin rebuilds all six packages, so don't bump it on its own as part o
 
 ### Shared SSH keys
 
-`nix/ssh-keys.nix` is a list used twice: `modules/ssh` copies it to `~/.ssh/authorized_keys` (mode 600, through an activation script, because sshd rejects key files that resolve into `/nix/store`), and `modules/git` writes it to `~/.config/git/allowed_signers`. Every host's key must be listed, or commits signed on that host show up unverified on the others. Keys added to `authorized_keys` by hand are lost on the next switch. Never read or touch `~/.ssh/` itself.
+`nix/ssh-keys.nix` is a list used twice: `modules/ssh` copies it to `~/.ssh/authorized_keys` (mode 600, through an activation script, because sshd rejects key files that resolve into `/nix/store`), and `modules/git` writes it to `~/.config/git/allowed_signers`. The `devvm` VMs sign with a key that `modules/git` adds to `allowed_signers` only: it must never be able to log in. Every host's key must be listed, or commits signed on that host show up unverified on the others. Keys added to `authorized_keys` by hand are lost on the next switch. Never read or touch `~/.ssh/` itself.
 
 ### Host-specific dotfiles
 

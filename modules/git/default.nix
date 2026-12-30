@@ -1,6 +1,10 @@
 { lib, ... }:
 let
   ssh-keys = import ../../nix/ssh-keys.nix;
+
+  # Signs the commits made in the disposable VMs of devvm. Not in ssh-keys.nix: anything in
+  # those VMs can be stolen, so this key must never log in to a host.
+  devvm-signing-key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHqxwTztZB7JbAnFvSaVynyL6n9l8nleelgk/WoYSscP devvm-signing";
 in
 {
   programs.git = {
@@ -120,7 +124,7 @@ in
   # under a work identity that has no business being in a public repository.
   # Every key listed here is mine, so the only thing given up is catching one
   # of my own keys signing as one of my own other identities.
-  home.file.".config/git/allowed_signers".text = lib.strings.concatMapStrings (
-    key: "* ${key}\n"
-  ) ssh-keys;
+  home.file.".config/git/allowed_signers".text = lib.strings.concatMapStrings (key: "* ${key}\n") (
+    ssh-keys ++ [ devvm-signing-key ]
+  );
 }
