@@ -43,6 +43,14 @@
     locales = [ "en_US.UTF-8/UTF-8" ];
   };
 
+  # The real hosts read the key of the local models from pass; devvm passes it to the VM as
+  # a variable.
+  home.file.".pi/agent/models.json".text = builtins.toJSON (
+    lib.recursiveUpdate (lib.importJSON ./files/pi/models.json) {
+      providers.llama-local.apiKey = "$LLAMA_LOCAL_API_KEY";
+    }
+  );
+
   # The real hosts run the self-updating native install; a VM is replaced, not updated.
   programs.claude-code.package = lib.mkForce pkgs.claude-code;
 
