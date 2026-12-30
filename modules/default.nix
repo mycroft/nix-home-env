@@ -4,6 +4,7 @@
   # disabled as I'm not using it
   # ./asoai
   ./claude-code
+  ./devvm
   ./fish
   ./git
   ./krewfile

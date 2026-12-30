@@ -5,7 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # https://lazamar.co.uk/nix-versions/?channel=nixpkgs-unstable&package=helmfile
     nixpkgs-helmfile.url = "github:nixos/nixpkgs/3e2cf88148e732abc1d259286123e06a9d8c964a";
-    # Toolchain of the packages built from source (otp, herdr, clipboard-applet,
+    # Toolchain of the packages built from source (otp, devvm, herdr, clipboard-applet,
     # lock-indicator, power-module). Pinned by revision so that `nix flake update`
     # does not rebuild them all; see "Packages built from source" in AGENTS.md.
     nixpkgs-tools.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";

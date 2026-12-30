@@ -66,18 +66,18 @@ Everything a module needs from the flake comes through `extraSpecialArgs`: `user
 ### Three kinds of directory
 
 - `modules/<name>/default.nix`: a Home Manager module. Most configure an upstream `programs.*` option. Software not in nixpkgs gets an overlay entry that `callPackage`s a derivation from `nix/`.
-- `nix/`: package derivations (`asoai`, `clipboard-applet`, `krewfile`, `lock-indicator`, `mmtc`, `otp`, `power-module`, `tlrc`), hand-written Home Manager modules for some of them (`*-hm.nix`, providing `programs.<name>.enable`), and `ssh-keys.nix`.
+- `nix/`: package derivations (`asoai`, `clipboard-applet`, `devvm`, `krewfile`, `lock-indicator`, `mmtc`, `otp`, `power-module`, `tlrc`), hand-written Home Manager modules for some of them (`*-hm.nix`, providing `programs.<name>.enable`), and `ssh-keys.nix`.
 - `files/`: verbatim dotfiles referenced by `source = ./files/...`. Editing one is the usual way to change behaviour; it still takes a switch to apply.
 
 `mmtc` and `tlrc` (forks whose upstream PRs never merged) and `asoai` are disabled in `modules/default.nix`. `alacritty` is imported but has `enable = false`.
 
 ### Packages built from source
 
-The derivations in `nix/` fetch `github:mycroft/…` (or a fork) by tag or commit. A bump means changing `version`/`rev` and then both `hash` and `cargoHash`/`vendorHash`. Set the hash to `lib.fakeHash`, build, and copy the hash from the error. `otp` is the user's own project in `~/dev/otp`, bumped with commits titled `chore(otp): update to vX.Y.Z`.
+The derivations in `nix/` fetch `github:mycroft/…` (or a fork) by tag or commit, except `devvm`, from `git.mkz.me`. A bump means changing `version`/`rev` and then both `hash` and `cargoHash`/`vendorHash`. Set the hash to `lib.fakeHash`, build, and copy the hash from the error. `otp` is the user's own project in `~/dev/otp`, bumped with commits titled `chore(otp): update to vX.Y.Z`; `devvm` (`~/dev/devvm`) likewise.
 
-`otp`, `clipboard-applet`, `lock-indicator`, `power-module` and the `herdr` input are built with `nixpkgs-tools`, a nixpkgs input pinned by revision in `flake.nix`, so that `nix flake update` does not change their toolchain and rebuild them on every host. `krewfile` still follows `nixpkgs`, as does `asoai` (disabled).
+`otp`, `devvm`, `clipboard-applet`, `lock-indicator`, `power-module` and the `herdr` input are built with `nixpkgs-tools`, a nixpkgs input pinned by revision in `flake.nix`, so that `nix flake update` does not change their toolchain and rebuild them on every host. `krewfile` still follows `nixpkgs`, as does `asoai` (disabled).
 
-**When updating any of these five packages, bump the toolchain in the same change**:
+**When updating any of these six packages, bump the toolchain in the same change**:
 
 1. Copy the revision `nixpkgs` is locked to into the `nixpkgs-tools` URL in `flake.nix`:
 
@@ -88,7 +88,7 @@ The derivations in `nix/` fetch `github:mycroft/…` (or a fork) by tag or commi
 2. Run `nix flake lock` (it only updates the inputs whose URL changed).
 3. Build the updated package and evaluate every host (see "Verifying a change").
 
-Bumping the pin rebuilds all five packages, so don't bump it on its own as part of a routine `nix flake update`. That also means `nix flake update` can still rebuild `herdr` when its input moves to a new commit: treat that as a `herdr` update and bump the pin too.
+Bumping the pin rebuilds all six packages, so don't bump it on its own as part of a routine `nix flake update`. That also means `nix flake update` can still rebuild `herdr` when its input moves to a new commit: treat that as a `herdr` update and bump the pin too.
 
 ### Shared SSH keys
 
